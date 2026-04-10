@@ -1,13 +1,14 @@
 [tools]
-node = "lts"
+node = "22.13"
 python = "3.13.1"
-ruby = "latest"
+ruby = "3.3.10"
 
 [hooks]
 enter = "mise install"
 
 [settings]
 idiomatic_version_file_enable_tools = ["ruby"]
+experimental = true
 
 [settings.python]
 compile = true

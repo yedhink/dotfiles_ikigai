@@ -13,7 +13,7 @@ Over the years, I have had some strong realizations:
 - I don't need to use any fancy dotfiles manager like say `stow`, `yadm`, `dotbot` etc. I don't change my system/OS often. Thus just barebones `git` and some scripts gets the job done!
 - I like the idea of being able to tinker and craft the tool to my needs. My terminal, neovim and tmux configs are exactly that!
 - I like to try out new tools, which claims to be faster or feature-rich than the current tools that I use. For example, i tried biome over eslint+prettier and I think I will switch.
-- Resisting usage of AI code writing tools in the text editor is a good way to actually be a literate programmer!
+- AI code writing tools in the text editor? I resisted for a while, but I've come around — when used right, they genuinely amplify productivity. Claude Code is now part of my workflow and I track its configs in this repo.
 
 ## How to use this repo?
 
