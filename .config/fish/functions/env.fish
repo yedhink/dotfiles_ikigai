@@ -21,8 +21,9 @@ set -gx LC_ALL "en_US.UTF-8"
 
 # Update PATH
 fish_add_path -gaP ~/.local/bin
-fish_add_path -gaP /opt/homebrew/bin
-fish_add_path -gaP /opt/homebrew/sbin
+fish_add_path -ga /opt/homebrew/bin
+fish_add_path -ga /opt/homebrew/sbin
+fish_add_path -g /opt/homebrew/opt/postgresql@18/bin
 fish_add_path -gaP $HOME/.pyenv/bin
 fish_add_path -gaP $HOME/node_modules/.bin
 fish_add_path -gaP /snap/bin
@@ -30,8 +31,8 @@ fish_add_path -gaP /usr/bin/yarn
 fish_add_path -gaP /usr/local/go/bin
 fish_add_path -gaP $HOME/go/bin
 fish_add_path -gaP /usr/local/bin/lua-language-server
-fish_add_path -gaP $HOME/.rbenv/bin
-fish_add_path -gaP $HOME/.rbenv/shims
+# fish_add_path -gaP $HOME/.rbenv/bin
+# fish_add_path -gaP $HOME/.rbenv/shims
 
 # Python-related variables
 # set -gx PYENV_ROOT "$HOME/.pyenv"
@@ -48,7 +49,7 @@ set -gx PSQLRC "$HOME/.psqlrc"
 set -gx BAT_PAGER "less -RS"
 
 # Node configuration
-set -gx NODE_PATH (which node)
+# set -gx NODE_PATH (which node)
 
 # Solargraph configuration
 set -gx SOLARGRAPH_GLOBAL_CONFIG "$HOME/.config/solargraph/config.yml"
@@ -71,3 +72,15 @@ set -gx GOPATH "$HOME/go"
 # Zoxide database dir
 set -gx _ZO_DATA_DIR "$HOME/.config/zoxide/"
 
+# As part of the High Performance Postgres for Rails book
+# set -gx RIDESHARE_DB_PASSWORD "strong_rideshare_password"
+# set -gx DB_URL "postgres://ikigai:@localhost:5432/postgres"
+# set -gx DATABASE_URL "postgres://owner:@localhost:5432/rideshare_development"
+# Stripe keys - set these locally, don't commit to dotfiles
+# set -gx STRIPE_PUBLISHABLE_KEY "your_pk_test_key"
+# set -gx STRIPE_SECRET_KEY "your_sk_test_key"
+# set -gx STRIPE_CLIENT_ID "your_client_id"
+
+set -gx ES_JAVA_HOME "/opt/homebrew/opt/openjdk@21"
+# For compilers to find openjdk you may need to set:
+set -gx CPPFLAGS "-I/opt/homebrew/opt/openjdk@21/include"
