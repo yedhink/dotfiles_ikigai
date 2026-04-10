@@ -14,7 +14,8 @@ dirs = [
   '~/.config/solargraph',
   '~/.config/wezterm',
   '~/.config/yazi',
-  '~/.config/zoxide'
+  '~/.config/zoxide',
+  '~/.claude/ccline/themes'
 ]
 
 files = [
@@ -26,7 +27,11 @@ files = [
   '~/.tmux.conf',
   '~/biome.jsonc',
   '~/Brewfile',
-  '~/.psqlrc'
+  '~/.psqlrc',
+  '~/.claude/settings.json',
+  '~/.claude/CLAUDE.md',
+  '~/.claude/ccline/config.toml',
+  '~/.claude/ccline/models.toml'
 ]
 
 unless Dir.exist?(DOTFILES_DIR)
