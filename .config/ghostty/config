@@ -1,4 +1,4 @@
-theme = "UltraDark"
+theme = Ultra Dark
 
 window-padding-x = 0
 window-padding-y = 0
@@ -7,8 +7,9 @@ window-padding-color = extend
 window-step-resize = true
 
 window-decoration = true
-macos-titlebar-style = transparent
+macos-titlebar-style = native
 macos-titlebar-proxy-icon = hidden
+window-theme = ghostty
 
 window-save-state = always
 window-position-x = 380
