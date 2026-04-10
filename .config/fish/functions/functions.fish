@@ -62,3 +62,27 @@ end
 
 # Ctrl+F to open fzf file/dir selector
 bind \cf fzf_ctrl_f
+
+function pgbigbinarydumprestore
+    if test (count $argv) -eq 0
+        set dbpath_arg (ls -1t ~/Downloads/*.dump 2>/dev/null | head -n 1)
+    else
+        set dbpath_arg (string join ' ' $argv)
+    end
+    
+    if test -z "$dbpath_arg"
+        echo "Provide proper path to database dump as argument to this command."
+        return 1
+    end
+    
+    set repository_name (git rev-parse --show-toplevel | awk -F'/' '{print $NF}' | awk '{$1=$1};1')
+    set local_db_name "$repository_name"_development
+    set local_db_recreate_cmd "rails db:drop db:create"
+    # Change user name from ikigai to whatever is your postgres user's name
+    set restore_cmd "pg_restore --verbose --clean --no-acl --no-owner -h localhost -U ikigai -d $local_db_name \"$dbpath_arg\""
+    
+    echo "Restoring database dump from $dbpath_arg into $local_db_name..."
+    echo
+    eval $local_db_recreate_cmd
+    eval $restore_cmd
+end
